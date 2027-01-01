@@ -43,7 +43,7 @@
     },
     "zip": {
       "path": "dist/gg_engine_w12_demo.zip",
-      "sha256": "cf76eb31df2eeecf7f88b159f8465fced7af798839d35e11a21ff6b40c768659",
+      "sha256": "e7bb4d07fff8f627f6798fe530dd1644cd6848d2763e68a68ecc5c8b3a339b0c",
       "status": "PASS"
     }
   },
@@ -113,7 +113,7 @@
   ],
   "release_label": "gg_Engine W12 public synthetic native-object review pilot v0.1",
   "residual_blockers": [
-    "ABACUS#2745 exact head not admission-green: Python 3.14 B9 changed-line diff coverage 1% below required 80%; canonical coverage and governance proof remain red",
+    "The ABACUS engine is not on ABACUS main; ABACUS#2903 carries it (supersedes #2745)",
     "Public sources here are synthetic only; no owner-source native drawing pair",
     "No Microsoft PowerPoint/Inkscape/Acrobat owner-app or native Acrobat layer-panel validation",
     "No independent human DOW sign-off nor engineering owner authority",
@@ -121,7 +121,7 @@
   ],
   "schema": "qps-artifact-qa/1.0",
   "source": {
-    "abacus_engine_git_sha": "eca6782f9850b61c083c25a03371a7be74aa0a98",
+    "abacus_engine_git_sha": "7c5c3d49e29f67f26b7b502d1b5391b9da7473e1",
     "git_sha": "2fac2133beed9c4dcb8c7e7b33f66b9558f118f1",
     "locator": "gg_engine_w11.synthetic_fixtures.svg_flow -> gg_engine_w12.pilot._layout_svg",
     "sha256": "7a8f49e8fe3ccf21c3a8ebac31e99caed6dbfa5c53ec903bc34cf0c457338560",

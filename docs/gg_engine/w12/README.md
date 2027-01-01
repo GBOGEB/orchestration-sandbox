@@ -15,7 +15,7 @@ This folder contains **real SVG/PPTX/PDF/HTML file bytes generated from a delibe
 
 ## Authority and scope
 
-- DOW SVG engine imported from ABACUS #2745 exact pinned SHA `eca6782f9850b61c083c25a03371a7be74aa0a98`; it remains RED in its own repository and **not admitted**.
+- DOW SVG engine imported from the ABACUS commit in [`PINNED_UPSTREAM.json`](../../../gg_engine_w12/PINNED_UPSTREAM.json); it is not yet on ABACUS `main` and **not admitted**.
 - Output contains 4 native PDF layers, including a hidden parent and visible child; no real owner drawing is included.
 - Source parser does not infer direction from color, proximity or text order.
 - `W12 source → PPTX → SVG` has two W10 semantic-parity PASS receipts; these are **synthetic**, not full source geometry reconstruction.

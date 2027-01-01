@@ -46,17 +46,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # checkout v7.0.1
         with:
           persist-credentials: false
+      - name: Read the one ABACUS pin
+        id: pin
+        run: jq -r '.abacus_svg_engine | "repository=\(.repository)\nsha=\(.head_sha)"' gg_engine_w12/PINNED_UPSTREAM.json >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          repository: GBOGEB/ABACUS
-          ref: eca6782f9850b61c083c25a03371a7be74aa0a98
+          repository: ${{ steps.pin.outputs.repository }}
+          ref: ${{ steps.pin.outputs.sha }}
           path: _dow/ABACUS
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - name: Pinned DOW native-PDF dependencies
-        run: python -m pip install 'PyMuPDF==1.26.4' 'CairoSVG==2.8.2' 'numpy==2.3.3' 'lxml==6.0.2' 'Pillow==11.3.0'
+      - name: The engine's own pinned dependencies, from the pinned ABACUS commit
+        run: python -m pip install -r _dow/ABACUS/requirements-svg-engine.txt
+      - name: Pin and bridge tests against the real engine checkout
+        env:
+          ABACUS_ROOT: ${{ github.workspace }}/_dow/ABACUS
+        run: python -m unittest discover -s gg_engine_w12 -p 'test_dow_bridge.py' -v
       - name: Build nested-OCG PDF with the existing ABACUS engine and independent fidelity oracle
         shell: bash
         run: |

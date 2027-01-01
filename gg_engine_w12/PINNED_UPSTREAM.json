@@ -2,9 +2,11 @@
   "abacus_svg_engine": {
     "repository": "GBOGEB/ABACUS",
     "pr": 2745,
-    "head_sha": "eca6782f9850b61c083c25a03371a7be74aa0a98",
+    "head_sha": "6c5f7dec47541f6da27d648ddff2e8621d1f8511",
+    "path": "DMAIC_V3/svg_engine",
+    "tree_sha": "16aa734b862bcc1eece153773199896f9e296219",
     "module": "DMAIC_V3.svg_engine",
-    "status": "UNMERGED_WITH_RED_ADMISSION_GATE",
+    "status": "NOT_ON_ABACUS_MAIN",
     "use": "REVIEW_ONLY_IMPORT_NO_UPSTREAM_MUTATION"
   },
   "gg_contract": "merged W10 in orchestration-sandbox main",

@@ -10,16 +10,26 @@ import subprocess
 import sys
 from pathlib import Path
 
-PIN='eca6782f9850b61c083c25a03371a7be74aa0a98'
+# The only pin: the workflow reads the same file.
+PIN=json.loads(Path(__file__).with_name('PINNED_UPSTREAM.json').read_text(encoding='utf-8'))['abacus_svg_engine']
 
 
 def verify_checkout(root):
+    """Accept any ABACUS commit whose engine folder is exactly the pinned one.
+
+    Binding to the folder's git tree, not the commit, keeps the pin valid when
+    the same engine is merged to ABACUS main. Local edits are refused.
+    """
     root=Path(root).resolve()
     if not (root/'DMAIC_V3'/'svg_engine'/'pdf_ocg.py').exists():
         raise ValueError('DOW_ENGINE_MISSING')
-    cp=subprocess.run(['git','-C',str(root),'rev-parse','HEAD'],text=True,capture_output=True,check=False)
-    if cp.returncode or cp.stdout.strip()!=PIN:
+    def git(*args):
+        cp=subprocess.run(['git','-C',str(root),*args],text=True,capture_output=True,check=False)
+        return None if cp.returncode else cp.stdout.strip()
+    if git('rev-parse','HEAD:'+PIN['path'])!=PIN['tree_sha']:
         raise ValueError('DOW_SHA_DRIFT')
+    if git('status','--porcelain','--',PIN['path'])!='':
+        raise ValueError('DOW_ENGINE_MODIFIED')
     return root
 
 
@@ -41,14 +51,14 @@ def build(source_svg,output_pdf,abacus_root,strict=True):
     fail=[c.get('id') for c in checks if c.get('result')=='FAIL']
     ret={
         'schema':'gg-w12-dow-bridge-0.1','engine':'DMAIC_V3.svg_engine',
-        'engine_git_sha':PIN,'source_svg_sha256':source_sha,
+        'engine_git_sha':PIN['head_sha'],'engine_tree_sha':PIN['tree_sha'],'source_svg_sha256':source_sha,
         'pdf_sha256':hashlib.sha256(output_pdf.read_bytes()).hexdigest(),
         'ocg_count':build_receipt.get('ocg_count'),
         'source_layer_count':len(layer_items(svgroot)),
         'status':'PASS_REVIEW_ONLY' if not fail else 'FAIL_FIDELITY',
         'checks':checks,'failures':fail,
         'source_validation':'NATIVE_SOURCE_SAFETY_PASSED',
-        'engine_admission':'ABACUS_PR_2745_STILL_SEPARATELY_GATED',
+        'engine_admission':PIN['status'],
         'native_acrobat_layer_panel':'NOT_TESTED',
         'engineering_acceptance':'HOLD'
     }

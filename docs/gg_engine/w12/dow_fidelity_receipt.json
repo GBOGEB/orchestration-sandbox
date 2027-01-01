@@ -68,8 +68,9 @@
     }
   ],
   "engine": "DMAIC_V3.svg_engine",
-  "engine_admission": "ABACUS_PR_2745_STILL_SEPARATELY_GATED",
-  "engine_git_sha": "eca6782f9850b61c083c25a03371a7be74aa0a98",
+  "engine_admission": "NOT_ON_ABACUS_MAIN",
+  "engine_git_sha": "6c5f7dec47541f6da27d648ddff2e8621d1f8511",
+  "engine_tree_sha": "16aa734b862bcc1eece153773199896f9e296219",
   "engineering_acceptance": "HOLD",
   "failures": [],
   "native_acrobat_layer_panel": "NOT_TESTED",

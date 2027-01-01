@@ -43,7 +43,7 @@
     },
     "zip": {
       "path": "dist/gg_engine_w12_demo.zip",
-      "sha256": "a627db43880314f1625c76028582d61bc2223221feea57aafb27bb9d2db00b9b",
+      "sha256": "e7bb4d07fff8f627f6798fe530dd1644cd6848d2763e68a68ecc5c8b3a339b0c",
       "status": "PASS"
     }
   },
@@ -121,7 +121,7 @@
   ],
   "schema": "qps-artifact-qa/1.0",
   "source": {
-    "abacus_engine_git_sha": "6c5f7dec47541f6da27d648ddff2e8621d1f8511",
+    "abacus_engine_git_sha": "7c5c3d49e29f67f26b7b502d1b5391b9da7473e1",
     "git_sha": "2fac2133beed9c4dcb8c7e7b33f66b9558f118f1",
     "locator": "gg_engine_w11.synthetic_fixtures.svg_flow -> gg_engine_w12.pilot._layout_svg",
     "sha256": "7a8f49e8fe3ccf21c3a8ebac31e99caed6dbfa5c53ec903bc34cf0c457338560",
